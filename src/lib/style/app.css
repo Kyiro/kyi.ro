@@ -1,0 +1,14 @@
+@import url("reset.css");
+@import url("theme.css");
+
+html,
+body {
+	background-color: var(--color-base-300);
+	color: var(--color-base-content);
+	font-family: var(--font-sans);
+	min-height: 100vh;
+}
+
+a[href] {
+	color: var(--color-primary);
+}
