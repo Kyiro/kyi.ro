@@ -1,0 +1,88 @@
+body {
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+    margin-bottom: 4rem;
+}
+
+main {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 60rem;
+    width: 100%;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* blurred placeholder painted behind the img */
+picture {
+    width: fit-content;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.circle {
+    border-radius: 50%;
+}
+
+.logo {
+    max-width: 5rem;
+    max-height: 5rem;
+    /* hides the alt text */
+    color: transparent;
+}
+
+/* lmao */
+[style*="float: right"] {
+    margin-left: 1rem;
+}
+
+.columns {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.columns > * {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+/* big number, small label under it */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: 1rem;
+}
+
+.stats > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats strong {
+    font-size: 2rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.stats span {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    opacity: 0.6;
+}
