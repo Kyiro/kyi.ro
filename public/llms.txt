@@ -1,0 +1,25 @@
+# Kyiro
+
+> Personal website of Kyiro, a 19 year old developer from Poland who works on open
+> source software, mostly backends and desktop apps in C#, TypeScript and Rust.
+
+## About
+
+- [kyi.ro](https://kyi.ro/): who I am, the projects I maintain and how to reach me.
+
+## Projects
+
+- [Project Nova](https://novafn.dev): a Fortnite private server, discontinued in 2024.
+  I led backend development and worked on the Presidio anti-cheat.
+- [Tempest](https://github.com/LowRezStudio): an open source launcher and private
+  server project for Paladins. I wrote the launcher, the .NET CLI and the API behind
+  [stats.lowrezstudio.com](https://stats.lowrezstudio.com).
+- [pi-vibe](https://github.com/Kyiro/pi-vibe): a pi extension for the Mistral Vibe
+  subscription.
+- [opencode-vibe](https://github.com/Kyiro/opencode-vibe): the same, for opencode.
+
+## Contact
+
+- [GitHub](https://github.com/Kyiro)
+- [Twitter / X](https://x.com/ky1ro)
+- [Telegram](https://t.me/ky1ro)

@@ -3,8 +3,333 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="icon" type="image/png" sizes="128x128" href="/img/favicon.png">
+    <link rel="icon" type="image/webp" sizes="96x96" href="/img/favicon.webp">
+    <link rel="ai-catalog" href="/ai-catalog.json">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        :root {
+            color-scheme: light dark;
+            --bg: light-dark(#dce0e8, #11111b);
+            --surface: light-dark(#eff1f5, #1e1e2e);
+            --border: light-dark(rgb(76 79 105 / 0.22), rgb(205 214 244 / 0.16));
+            --text: light-dark(#4c4f69, #cdd6f4);
+            --muted: light-dark(#5b5f76, #a6adc8);
+            --accent: light-dark(#0c6b7d, #74c7ec);
+            --radius: 0.75rem;
+        }
+
+        body {
+            min-height: 100vh;
+            max-width: 62rem;
+            margin-inline: auto;
+            padding: 0 1rem 4rem;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: "Nunito Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+                "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        img[style] {
+            background-size: cover;
+            background-position: center;
+        }
+
+        p, h1, h2, h3, h4 {
+            overflow-wrap: break-word;
+        }
+
+        p {
+            max-width: 65ch;
+            text-wrap: pretty;
+        }
+
+        h1, h2, h3, h4 {
+            text-wrap: balance;
+        }
+
+        main:focus {
+            outline: none;
+        }
+
+        a {
+            color: var(--accent);
+            text-underline-offset: 0.2em;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: 0.5rem;
+            left: 1rem;
+            z-index: 1;
+            padding: 0.4rem 0.75rem;
+            border-radius: var(--radius);
+            background-color: var(--surface);
+            color: var(--text);
+            transform: translateY(-200%);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            padding: 1.25rem 0;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: var(--text);
+            text-decoration: underline;
+        }
+
+        main > section,
+        .hero {
+            padding-block: 2rem;
+        }
+
+        main > section {
+            display: grid;
+            gap: 1.25rem;
+            scroll-margin-top: 1rem;
+        }
+
+        main > section > h2 {
+            font-size: 1.75rem;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero,
+        .card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: start;
+        }
+
+        .hero {
+            gap: 1.25rem 2.5rem;
+        }
+
+        .hero > div {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 2.75rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .lede {
+            font-size: 1.15rem;
+        }
+
+        figure {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        figure img {
+            width: 8rem;
+            height: 8rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        figcaption {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .cards {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .card {
+            gap: 1rem 2rem;
+            padding: 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: var(--surface);
+        }
+
+        .card > div:first-child {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .card header {
+            display: grid;
+            gap: 0.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            line-height: 1.25;
+        }
+
+        .meta {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .card-media {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .card-media > * {
+            max-width: 5rem;
+            max-height: 5rem;
+            object-fit: contain;
+        }
+
+        .circle {
+            border-radius: 50%;
+        }
+
+        dl {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 2rem;
+        }
+
+        dl > div {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        dd {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        dt {
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+
+        .card section {
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        .card h4 {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .card ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.5rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+            align-items: start;
+            gap: 1.5rem 3rem;
+        }
+
+        .columns > section {
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .columns h3 {
+            font-size: 1rem;
+            color: var(--muted);
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .columns ul,
+        address ul {
+            padding-inline-start: 1.1rem;
+            display: grid;
+            gap: 0.2rem;
+        }
+
+        address {
+            font-style: normal;
+        }
+
+        address ul {
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 40rem) {
+            main > section,
+            .hero {
+                padding-block: 1.5rem;
+            }
+
+            .hero,
+            .card {
+                grid-template-columns: 1fr;
+            }
+
+            figure {
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 0.75rem;
+            }
+
+            figure img {
+                width: 4.5rem;
+                height: 4.5rem;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .card-media {
+                order: -1;
+            }
+        }
+    </style>
     <title>Kyiro</title>
     <meta name="description" content="Kyiro's personal website">
     <meta name="author" content="Kyiro">
@@ -48,8 +373,8 @@
                 <p>I have a huge interest in open source software and strive for maintainable software.</p>
             </div>
             <figure>
-                <img width="460" height="460"
-                    src="https://avatars.githubusercontent.com/u/54126666" alt=""
+                <img width="256" height="256" fetchpriority="high"
+                    src="/img/avatar.webp" alt=""
                     style="background-image: url('data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAQCdASoQABAAAwBSJQBdgBGyIGYAAP7oiqKQzzawrPhG+dITua6H7qqeN3OTQd8zzMnC815iB6qDfDWeV/3x1xjrKmYM6TVKoEnYMgbU9xrbPols3FPXfsFa53CLx8vfuXtw6aARzwOo6oMIAA==')">
                 <figcaption>Wigglytuff</figcaption>
             </figure>
@@ -97,7 +422,8 @@
                         </section>
                     </div>
                     <div class="card-media">
-                        <img width="200" height="200" src="/img/novafn.png" alt=""
+                        <img width="160" height="160" src="/img/novafn.webp" alt=""
+                            loading="lazy" decoding="async"
                             style="background-image: url('data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQABAAAwBSJaQAD4VQb/1btfgAAP7653/2b5mzUc6+ev5bkBnf1JZJMDmzP75RjTcWqx6ZYFJd12Wuuy7E52RXpzi0Q3hWUHD7ddi8QtYfh7GKgAA=')">
                     </div>
                 </article>
@@ -141,7 +467,8 @@
                         </section>
                     </div>
                     <div class="card-media">
-                        <img class="circle" width="512" height="512" src="/img/tempest-logo.png" alt=""
+                        <img class="circle" width="160" height="160" src="/img/tempest-logo.webp" alt=""
+                            loading="lazy" decoding="async"
                             style="background-image: url('data:image/webp;base64,UklGRhQBAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSGUAAAABV6AokqQ2ejnySkIoXBARATrvP/V6CNhEtu3k/q+AJCBaSC1YoEMCDqClw0Dq49X5roeI/qtt24aRJ6fnDQTDPlcO6D9yK5E+JDn5jkbJamlvy/halt9yKWq0RAfp/fqP/if/AgBWUDggiAAAAJACAJ0BKhAAEAADAFIlsAJ0ugAQk5lyB19S7utAAP6F/dh93N/BG90v+DSB+H2XYIOPw+GorhLPSWvTpNPazTkCZLdooPYw2vDK6U2fH3OnA43VRzIo49PvzFXfR6R4cb2HD/4ubm+pURkvd+T4bD3teji7wRf4iT3t4yNyLeRlc+Yo4BvHQAA=')">
                     </div>
                 </article>
