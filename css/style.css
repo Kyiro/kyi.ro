@@ -108,12 +108,6 @@ nav a:focus-visible {
     text-decoration: underline;
 }
 
-nav a[aria-current="page"] {
-    opacity: 1;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-}
-
 main > section,
 .hero {
     padding-block: 2rem;
